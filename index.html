@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mylos Café</title>
+  <meta name="description" content="Παραδοσιακός ελληνικός καφές Mylos Café, από τα Ιωάννινα.">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="style.css?v=39">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="effects.js?v=8" defer></script>
+</head>
+<body>
+  <div class="hero">
+    <header class="site-header">
+      <a class="logo" href="./"><img src="assets/logo.png" width="480" height="259" alt="Mylos Café, αρχική σελίδα"></a>
+
+      <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Μενού"><i></i><i></i><i></i></button>
+
+      <nav class="menu" id="menu" aria-label="Κύριο μενού">
+        <a href="./" aria-current="page">Αρχική</a>
+        <div class="drop">
+          <button type="button" aria-expanded="false" aria-controls="lista-proionton">Προϊόντα</button>
+          <ul id="lista-proionton">
+            <li><a href="kafedes.html">Καφέδες</a></li>
+            <li><a href="sokolates.html">Σοκολάτες</a></li>
+          </ul>
+        </div>
+        <a href="#istoria">Η Ιστορία μας</a>
+        <a href="#epikoinonia">Επικοινωνία</a>
+      </nav>
+
+      <div class="social">
+        <a href="https://www.facebook.com/share/1Kuux2QkNJ/" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.6 21v-8h2.7l.4-3.2h-3.1V7.8c0-.9.3-1.5 1.6-1.5h1.6V3.4c-.3 0-1.2-.1-2.3-.1-2.4 0-4 1.4-4 4.1v2.4H7.8V13h2.7v8z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/mylos_coffee" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="16.9" cy="7.1" r="1.1" fill="currentColor" stroke="none"/></svg>
+        </a>
+      </div>
+    </header>
+
+    <div class="stage">
+      <img class="scene" src="assets/skini.webp?v=4" width="2560" height="1429" alt="">
+      <h1 class="name">
+        <img class="name-mylos" src="assets/mylos.svg?v=4" alt="Mylos">
+        <img class="name-coffee" src="assets/coffee.svg?v=4" alt="Coffee">
+      </h1>
+      <div class="fade"></div>
+      <img class="pack" src="assets/pack.webp?v=3" width="1140" height="1380" alt="Συσκευασία ελληνικού καφέ Mylos">
+    </div>
+  </div>
+
+  <main>
+    <section class="intro">
+      <p class="text">Προϊόντα κορυφαίας ποιότητας, για μια μοναδική γευστική εμπειρία.</p>
+    </section>
+
+    <section class="products" id="proionta">
+      <h2><span>Προϊόντα</span></h2>
+      <div class="doors">
+        <a href="kafedes.html">
+          <div class="frame"><img src="assets/kafes-kentro.webp" width="914" height="1028" loading="lazy" alt=""></div>
+          <h3>Καφέδες</h3>
+        </a>
+        <a href="sokolates.html">
+          <div class="frame"><img src="assets/sokolata-mylos.webp" width="1080" height="1215" loading="lazy" alt=""></div>
+          <h3>Σοκολάτες</h3>
+        </a>
+      </div>
+    </section>
+
+    <section class="story" id="istoria">
+      <div class="frame"><img src="assets/istoria.webp" width="1080" height="810" loading="lazy" alt="Συσκευασία Mylos Café πάνω σε κόκκους καφέ"></div>
+      <div>
+        <h2><span>Η Ιστορία μας</span></h2>
+        <p class="text">Η εταιρία μας ξεκίνησε το 2006 με έδρα τα Ιωάννινα. Το 2023 μεταφερθήκαμε στις ιδιόκτητες εγκαταστάσεις μας στην Κοσμηρά. Στόχος μας είναι να καλύπτουμε τις ανάγκες σας με συνέπεια και με την εξειδίκευση που έχουμε αποκτήσει από τα χρόνια λειτουργίας μας.</p>
+        <p class="text">Όλα τα προϊόντα είναι παραγωγής μας και ψήνονται και αλέθονται καθημερινά. Επιλέγουμε πιστοποιημένους καφέδες κορυφαίας ποιότητας για τα χαρμάνια μας, ώστε να έχετε στο φλιτζάνι σας μια μοναδική γευστική εμπειρία.</p>
+      </div>
+    </section>
+
+    <section class="contact" id="epikoinonia">
+      <div>
+        <h2><span>Επικοινωνία</span></h2>
+        <p class="text">Για συνεργασίες και παραγγελίες χονδρικής, επικοινωνήστε μαζί μας τηλεφωνικά ή μέσω email.</p>
+      </div>
+      <address>
+        <a class="phone" href="tel:+302651060588">26510 60588</a>
+        <a class="phone" href="tel:+306974779000">697 477 9000</a>
+        <a class="phone" href="tel:+306939399253">693 939 9253</a>
+        <a href="mailto:info@myloscoffee.com">info@myloscoffee.com</a>
+        <span>Κοσμηρά, Ιωάννινα</span>
+      </address>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <img src="assets/logo.png" width="480" height="259" loading="lazy" alt="Mylos Café">
+    <p class="owner">Επεξεργασία &amp; εμπόριο καφέ<br>Γεώργιος Στασινός</p>
+  </footer>
+</body>
+</html>
