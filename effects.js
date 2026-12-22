@@ -13,7 +13,7 @@ document.addEventListener('keydown', (e) => {
   setMenu(false);
   burger.focus();
 });
-matchMedia('(max-width: 600px)').addEventListener('change', () => setMenu(false));
+matchMedia('(max-width: 1023px)').addEventListener('change', () => setMenu(false));
 
 // Η λίστα «Προϊόντα» στο μενού: ανοίγει με κλικ, κλείνει με κλικ απ' έξω ή Esc
 const drop = document.querySelector('.drop');

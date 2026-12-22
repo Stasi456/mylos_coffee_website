@@ -37,6 +37,20 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--cream); outline
 }
 .stage img { position: absolute; height: auto; }
 .scene { top: 0; left: 0; width: 100%; }
+/* Ο καπνός πίσω από τη συσκευασία: δύο ίδια στρώματα, μισά το καθένα, που κινούνται αργά αντίθετα.
+   Ακίνητα δίνουν ακριβώς την αρχική εικόνα. */
+.smoke { position: absolute; top: 7%; left: 0; width: 100%; height: 72.43%; overflow: hidden; pointer-events: none; mix-blend-mode: plus-lighter;
+  --spot: radial-gradient(ellipse 45% 68% at 50% 58%, #000 35%, transparent 100%);
+  -webkit-mask-image: var(--spot); mask-image: var(--spot); }
+/* Σκουραίνει λίγο τον τοίχο στο σημείο του καπνού */
+.dim { position: absolute; top: 7%; left: 0; width: 100%; height: 72.43%; pointer-events: none; background: radial-gradient(ellipse 45% 68% at 50% 58%, rgb(10 9 8 / .45) 30%, transparent 100%); }
+.stage .smoke img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .5; mix-blend-mode: plus-lighter; filter: brightness(0.174); }
+@media (prefers-reduced-motion: no-preference) {
+  .smoke img:first-child { animation: smoke-a 6s ease-in-out infinite alternate; }
+  .smoke img:last-child { animation: smoke-b 8s ease-in-out infinite alternate; }
+}
+@keyframes smoke-a { from { transform: translate(-5%, 2%) rotate(-3deg) scale(1.05); opacity: .75; } 50% { opacity: .3; } to { transform: translate(5%, -2.5%) rotate(3deg) scale(1.17); opacity: .7; } }
+@keyframes smoke-b { from { transform: translate(5%, -2%) rotate(3.5deg) scale(1.16) scaleX(-1); opacity: .3; } 50% { opacity: .75; } to { transform: translate(-5%, 2.5%) rotate(-2.5deg) scale(1.05) scaleX(-1); opacity: .35; } }
 .pack { left: 34.628%; top: 20.29%; width: 30.744%; }
 /* Ο πάγκος σκουραίνει σιγά σιγά και γίνεται το χρώμα της σελίδας.
    Το 48% είναι το σημείο όπου τελειώνει η φωτογραφία. */
@@ -236,7 +250,7 @@ h1 { font-weight: 200; text-transform: uppercase; font-size: clamp(2.2rem, 5.4vw
 /* Η φωτογραφία ξεκινά σκοτεινή και φωτίζεται */
 .motion .scene-row img { filter: brightness(.12); transition: filter 1.8s .1s ease-out; }
 .motion .scene-row .in img { filter: brightness(var(--light, .84)); }
-@media (max-width: 600px) {
+@media (max-width: 1023px) {
   .scene-row { display: block; min-height: 0; margin-top: 56px; }
   .scene-row .frame { position: static; width: 72vw; height: auto; margin-left: auto; margin-right: calc(50% - 50vw); }
   .scene-row.left .frame { margin-left: calc(50% - 50vw); margin-right: auto; }
@@ -244,10 +258,11 @@ h1 { font-weight: 200; text-transform: uppercase; font-size: clamp(2.2rem, 5.4vw
 }
 
 /* Στενές οθόνες: το όνομα ολόκληρο πάνω από τη συσκευασία */
-@media (max-aspect-ratio: 27/20) {
+@media (max-aspect-ratio: 6/5) {
   .hero { background: #241c18; }
   .stage { --slide: 0%; --n: min(78vw, 54svh, 520px); margin-top: 7svh; }
   .scene { -webkit-mask-image: linear-gradient(transparent, #000 26%); mask-image: linear-gradient(transparent, #000 26%); }
+  .smoke { -webkit-mask-image: var(--spot), linear-gradient(transparent, #000 26.2%); mask-image: var(--spot), linear-gradient(transparent, #000 26.2%); -webkit-mask-composite: source-in; mask-composite: intersect; }
   .name { position: absolute; left: 50%; bottom: 80.5%; width: var(--n); height: calc(var(--n) * .205); transform: translateX(-50%); }
   .name-mylos { left: 0; top: 0; width: 48%; }
   .name-coffee { left: auto; right: 0; top: 0; width: 47.6%; }
@@ -258,8 +273,8 @@ h1 { font-weight: 200; text-transform: uppercase; font-size: clamp(2.2rem, 5.4vw
   .menu a, .social a { transition: none; }
 }
 
-/* ΜΟΝΟ ΚΙΝΗΤΟ: ό,τι είναι εδώ δεν αλλάζει τίποτα σε tablet και υπολογιστή */
-@media (max-width: 600px) {
+/* ΚΙΝΗΤΑ ΚΑΙ TABLET ΩΣ 1023px: σε υπολογιστή και μεγάλα tablet (από 1024px) μένει το σχέδιο του υπολογιστή */
+@media (max-width: 1023px) {
   /* Κουμπί μενού και μενού σε όλη την οθόνη */
   .js .site-header { flex-wrap: nowrap; justify-content: space-between; padding-block: 14px; }
   .js .logo { flex: none; position: relative; z-index: 2; }
@@ -281,10 +296,6 @@ h1 { font-weight: 200; text-transform: uppercase; font-size: clamp(2.2rem, 5.4vw
   .js .social { position: fixed; z-index: 1; left: calc(var(--gutter) - 11px); bottom: 32px; transform: none; opacity: 0; visibility: hidden; transition: opacity .35s, visibility .35s; }
   .menu-open .menu, .menu-open .social { opacity: 1; visibility: visible; }
 
-  /* Hero: μικρότερη συσκευασία, με αέρα γύρω της */
-  .hero { height: max(90svh, 500px); }
-  .stage { --sw: max(100vw, 100svh * 1.3); --n: min(70vw, 44svh); margin-top: 7svh; }
-  .intro { padding: 12svh 0 64px; }
 
   /* Πιο μαζεμένα κενά */
   .doors { gap: 36px; margin-top: 28px; }
@@ -306,4 +317,24 @@ h1 { font-weight: 200; text-transform: uppercase; font-size: clamp(2.2rem, 5.4vw
   .scene-row .frame, .scene-row.left .frame { width: 100vw; margin-inline: calc(50% - 50vw); aspect-ratio: 4 / 3;
     -webkit-mask-image: linear-gradient(transparent, #000 24% 66%, transparent); mask-image: linear-gradient(transparent, #000 24% 66%, transparent); }
   .scene-row .words, .scene-row.left .words { position: relative; margin-top: -8px; }
+}
+
+/* Hero με τα γράμματα διαγώνια, σε όρθιες οθόνες (κινητά, tablet όρθια), όπου δεν χωράει το όνομα δεξιά και αριστερά.
+   Πιο φαρδιές από 6:5 (υπολογιστές, σχεδόν τετράγωνες οθόνες, κινητό στο πλάι) μένει το όνομα δεξιά και αριστερά. */
+@media (max-aspect-ratio: 6/5) {
+  /* Hero: μικρότερη συσκευασία, με αέρα γύρω της */
+  .hero { height: max(90svh, 500px); }
+  .stage { --sw: max(100vw, 100svh * 1.3); --n: min(70vw, 44svh); margin-top: 7svh; }
+  .intro { padding: 12svh 0 64px; }
+  /* Κινητό: το «Mylos» βγαίνει από πίσω από τη συσκευασία πάνω αριστερά και το «Coffee» κάτω δεξιά.
+     Η συσκευασία πιάνει 42-58% πλάτος και 22.5-83.5% ύψος της σκηνής, η οθόνη περίπου 32-68% πλάτος. */
+  .name { position: static; width: auto; height: auto; transform: none; }
+  .name-mylos { left: 34%; top: 13.6%; width: 16%; --slide: 30%; }
+  .name-coffee { left: 50.2%; right: auto; top: 81.4%; width: 16.2%; --slide: 30%; }
+  .name img { z-index: 1; }
+  .pack { z-index: 2; }
+  /* Ο τοίχος συνεχίζει ως την κορυφή της οθόνης: το πάνω κομμάτι της εικόνας καθρεφτίζεται προς τα πάνω */
+  .scene { -webkit-mask-image: none; mask-image: none; }
+  .stage::before { content: ""; position: absolute; left: 0; bottom: 100%; width: 100%; height: 60%; background: url(assets/skini.webp?v=10) 0 0 / 100% auto no-repeat; transform: scaleY(-1); }
+  .smoke { -webkit-mask-image: var(--spot); mask-image: var(--spot); }
 }
